@@ -150,7 +150,7 @@ The codebase separates engine coordination, character hierarchy, board cells, co
 
 - **Static game state and reflection tests:** `Game` exposes `public static` collections (`availableHeroes`, `heroes`, `zombies`, `map`) because the course grading suites (`M1PublicTests` and `M2PublicTests`) read and mutate those exact fields via Java reflection.
 - **Coordinate fallback in combat, heal, and cure:** `Character.attack()`, `Hero.cure()`, and `Medic.useSpecial()` keep a `Game.isAdjacent()` coordinate fallback in addition to scanning `Game.map` because several unit tests set character locations directly without inserting characters into `Game.map`.
-- **Console runner only:** This repository covers the core game engine, unit test suites, and `ConsoleMain`; a desktop GUI (JavaFX/Swing) is outside the scope of this repository.
+- **Launch modes:** The packaged JAR starts `views.GuiMain` and requires a graphical desktop. For a terminal session, `mvn -q exec:java` starts `engine.ConsoleMain`.
 
 ## Hero roster (`heroes.csv`)
 
